@@ -43,7 +43,7 @@ export default function BecomeCook() {
       }
 
       const response = await axios.post(
-        "http://localhost:5000/api/cooks",
+        "https://cookhire-backend.onrender.com/api/cooks",
         formData,
         {
           headers: {

@@ -25,9 +25,9 @@ export default function HireCook() {
 
     try {
       const response = await axios.post(
-        "http://localhost:5000/api/inquiries",
+        "https://cookhire-backend.onrender.com/api/inquiries",
         form
-      );
+        );
 
       toast.success("Inquiry submitted successfully!");
 
