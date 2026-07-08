@@ -16,7 +16,7 @@ app.use(express.json());
 
 app.use("/uploads", express.static("uploads"));
 
-app.use("/api/inquiries", inquiryRoutes);
+app.use("/api/inquiry", inquiryRoutes);
 
 app.use("/api/cooks", cookRoutes);
 

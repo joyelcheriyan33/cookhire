@@ -2,19 +2,20 @@ const mongoose = require("mongoose");
 
 const inquirySchema = new mongoose.Schema(
   {
-    name: {
+    fullName: {
       type: String,
       required: true,
+      trim: true,
     },
 
-    phone: {
+    mobileNumber: {
       type: String,
       required: true,
     },
 
     email: {
       type: String,
-      required: true,
+      default: "",
     },
 
     location: {
@@ -22,18 +23,35 @@ const inquirySchema = new mongoose.Schema(
       required: true,
     },
 
-    service: {
+    foodPreference: {
       type: String,
       required: true,
     },
 
-    date: {
-      type: Date,
+    mealsRequired: {
+      type: String,
       required: true,
     },
 
-    notes: {
+    preferredGender: {
       type: String,
+      required: true,
+    },
+
+    familySize: {
+      type: String,
+      required: true,
+    },
+
+    additionalRequirement: {
+      type: String,
+      default: "",
+    },
+
+    status: {
+      type: String,
+      enum: ["Pending", "Matched", "Completed"],
+      default: "Pending",
     },
   },
   {

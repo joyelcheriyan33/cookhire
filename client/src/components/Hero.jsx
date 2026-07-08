@@ -1,88 +1,126 @@
-import chef from "../assets/images/chef.png";
+import { Search, ChevronDown } from "lucide-react";
 import { Link } from "react-router-dom";
+import frontpage from "../assets/images/frontpage.png";
 
-function Hero() {
+export default function Hero({ onOpenFindCook }) {
   return (
-    <section className="bg-[#FAF8F3] pt-10">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10 grid lg:grid-cols-2 gap-12 items-center">
+    <section className="bg-[#1E665A] relative overflow-hidden">
 
-        {/* Left Side */}
-        <div>
+      {/* Background Circles */}
 
-          <span className="inline-block bg-[#E8F0EC] text-[#184D47] text-sm font-semibold px-4 py-2 rounded-full">
-            ✦ Trusted by 12,000+ households
-          </span>
+      <div className="absolute -right-40 -top-24 w-[650px] h-[650px] rounded-full bg-[#3A7B63] opacity-40 hidden lg:block"></div>
 
-          <h1
-            className="mt-6 text-5xl lg:text-7xl leading-tight"
-            style={{ fontFamily: "DM Serif Display" }}
-          >
-            Hire a{" "}
-            <span className="text-[#F58220]">
-              Professional Cook
-            </span>{" "}
-            for Your Home
-          </h1>
+      <div className="absolute left-[35%] bottom-[-250px] w-[500px] h-[500px] rounded-full bg-[#2B7468] opacity-30 hidden lg:block"></div>
 
-          <p className="mt-6 text-gray-600 text-lg max-w-xl">
-            From daily tiffin to grand celebrations, find vetted,
-            skilled cooks who bring authentic flavours right to your
-            kitchen.
-          </p>
+      <div className="max-w-[1600px] mx-auto px-6 lg:px-8 pt-10 lg:pt-16 pb-12 lg:pb-20">
 
-          <div className="mt-8 flex gap-4">
-            <Link
-  to="/hire-cook"
-  className="bg-[#F58220] text-white px-8 py-4 rounded-full font-semibold hover:bg-orange-600 transition"
->
-  Find Cooks
-</Link>
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-24 items-center">
 
-            <button className="border border-[#184D47] text-[#184D47] px-8 py-4 rounded-full font-semibold hover:bg-[#184D47] hover:text-white transition">
-              Watch how it works
-            </button>
-          </div>
+          {/* LEFT */}
 
-          <div className="mt-10 flex items-center gap-4">
-            <div className="flex -space-x-3">
-              <img
-                className="w-10 h-10 rounded-full border-2 border-white"
-                src="https://i.pravatar.cc/100?img=11"
-              />
-              <img
-                className="w-10 h-10 rounded-full border-2 border-white"
-                src="https://i.pravatar.cc/100?img=22"
-              />
-              <img
-                className="w-10 h-10 rounded-full border-2 border-white"
-                src="https://i.pravatar.cc/100?img=33"
-              />
+          <div className="text-center lg:text-left order-1">
+
+            <div className="inline-flex items-center border border-[#D48A2F] rounded-full px-5 py-2 text-[#F7941D] tracking-[2px] lg:tracking-[3px] text-[11px] lg:text-sm font-semibold">
+
+              ✦ SERVING ALL 38 CHENNAI LOCALITIES
+
             </div>
 
-            <p className="font-medium">
-              200+ verified cooks across Tamil Nadu
+            <h1
+              className="mt-8 lg:mt-10 text-[56px] leading-[64px] sm:text-[64px] sm:leading-[70px] lg:text-[82px] lg:leading-[92px] font-bold text-white"
+              style={{ fontFamily: "DM Serif Display" }}
+            >
+              Chennai's #1 Platform
+              <br />
+
+              to Hire{" "}
+
+              <span className="text-[#F7941D]">
+                Trusted Home
+                <br />
+                Cooks!
+              </span>
+            </h1>
+
+            <p className="mt-8 lg:mt-10 text-[#D9E6E1] text-xl sm:text-2xl lg:text-[30px] leading-10 lg:leading-[52px] max-w-3xl mx-auto lg:mx-0">
+
+              From morning tiffin to family feasts find police verified cooks
+              in your neighbourhood. South Indian, Chettinad, Jain, and 35+
+              cuisines available today.
+
             </p>
+
+            {/* Search */}
+
+            <div className="mt-10 lg:mt-12 bg-[#5B847D]/70 backdrop-blur rounded-3xl p-4 lg:p-5 border border-[#73998F]">
+
+              <div className="grid grid-cols-1 lg:grid-cols-[1.4fr_1fr_auto] gap-4">
+
+                {/* Location */}
+
+                <div className="flex items-center px-4 h-16 rounded-2xl border border-[#88AAA3] lg:border-0">
+
+                  <Search size={22} className="text-white" />
+
+                  <input
+                    placeholder="Location"
+                    className="ml-4 bg-transparent outline-none w-full text-white placeholder:text-[#D8E5E1] text-lg"
+                  />
+
+                </div>
+
+                {/* Cuisine */}
+
+                <div className="flex items-center justify-between px-5 h-16 rounded-2xl border border-[#88AAA3] lg:border-l lg:border-[#88AAA3] lg:rounded-none">
+
+                  <span className="text-white text-lg">
+                    Any Cuisine
+                  </span>
+
+                  <ChevronDown className="text-white" />
+
+                </div>
+
+                {/* Button */}
+
+                <button
+  onClick={onOpenFindCook}
+  className="bg-[#F7941D] hover:bg-[#e88310] text-white h-16 rounded-2xl flex items-center justify-center font-semibold text-xl transition duration-300"
+>
+  Find Cooks
+</button>
+
+              </div>
+
+            </div>
+
           </div>
 
-        </div>
+          {/* RIGHT */}
 
-        {/* Right Side */}
+          <div className="relative order-2">
 
-        <div className="relative">
-
-          <div className="rounded-[35px] overflow-hidden shadow-xl">
             <img
-              src={chef}
-              className="w-full object-cover"
+              src={frontpage}
               alt="Chef"
+              className="
+              rounded-[35px]
+              lg:rounded-[45px]
+              w-full
+              h-[420px]
+              sm:h-[520px]
+              lg:h-[760px]
+              object-cover
+              shadow-2xl
+              "
             />
+
           </div>
 
         </div>
 
       </div>
+
     </section>
   );
 }
-
-export default Hero;

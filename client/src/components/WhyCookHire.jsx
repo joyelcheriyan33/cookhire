@@ -1,65 +1,89 @@
 import {
   ShieldCheck,
-  Star,
-  Clock3,
-  BadgeDollarSign,
-  Hourglass,
+  BadgeCheck,
+  CalendarClock,
+  Wallet,
+  Headphones,
   RefreshCw,
 } from "lucide-react";
 
 const features = [
   {
     icon: ShieldCheck,
-    title: "Police Verified Cooks",
-    desc: "Every cook on our platform goes through background checks, document verification, and a cooking trial before listing.",
+    title: "Verified Cooks",
+    description:
+      "Every cook completes identity verification and profile review before joining CookHire.",
   },
   {
-    icon: Star,
-    title: "Rated & Reviewed",
-    desc: "Real reviews from real households. See ratings, photos, and detailed feedback before you hire.",
+    icon: BadgeCheck,
+    title: "Trusted Reviews",
+    description:
+      "Read genuine ratings and reviews from families and restaurants before hiring.",
   },
   {
-    icon: Clock3,
-    title: "Flexible Scheduling",
-    desc: "Daily, weekly, or one-time. Morning tiffin, lunch, dinner, or full-day event catering your choice.",
+    icon: CalendarClock,
+    title: "Flexible Booking",
+    description:
+      "Book cooks for daily meals, special occasions, or one-time events with ease.",
   },
   {
-    icon: BadgeDollarSign,
+    icon: Wallet,
     title: "Secure Payments",
-    desc: "Pay only after the cook confirms. Full refund if they don't show. Zero hidden charges.",
+    description:
+      "Payments are protected until the service is successfully completed.",
   },
   {
-    icon: Hourglass,
+    icon: Headphones,
     title: "24/7 Support",
-    desc: "Real humans available round the clock to resolve any issue quickly. Not bots, not forms.",
+    description:
+      "Our team is available anytime to help with hiring, payments, or booking issues.",
   },
   {
     icon: RefreshCw,
-    title: "Free Replacement",
-    desc: "Cook unavailable last minute? We send a replacement within 2 hours at no extra cost.",
+    title: "Quick Replacement",
+    description:
+      "Need another cook? We'll help you find a replacement as quickly as possible.",
   },
 ];
 
 export default function WhyCookHire() {
   return (
-    <section className="bg-[#FAF8F3] py-28">
+    <section className="bg-[#0d5b4e] py-16 md:py-20 lg:py-24">
 
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6">
 
-        <p className="text-[#F58220] uppercase tracking-wider font-semibold text-sm">
-          Why CookHire
-        </p>
+        {/* Heading */}
 
-        <h2
-          className="text-[58px] leading-[66px] text-[#184D47] mt-2"
-          style={{ fontFamily: "DM Serif Display" }}
-        >
-          Cooking You Can Trust,
-          <br />
-          Every Single Day
-        </h2>
+        <div className="text-center lg:text-left">
 
-        <div className="grid lg:grid-cols-3 md:grid-cols-2 gap-8 mt-16">
+          <p className="uppercase tracking-[4px] text-[#F7941D] text-xs sm:text-sm font-semibold">
+
+            WHY COOKHIRE
+
+          </p>
+
+          <h2
+            className="mt-4 text-4xl sm:text-5xl lg:text-6xl text-white leading-tight"
+            style={{ fontFamily: "DM Serif Display" }}
+          >
+            Cooking You Can Trust,
+            <br />
+            Every Single Day
+          </h2>
+
+          <p className="mt-6 text-[#D8E5E0] text-base sm:text-lg lg:text-xl max-w-3xl leading-8">
+
+            Every cook on CookHire is verified, reviewed and carefully
+            selected so you can enjoy delicious home-cooked meals
+            without worrying about quality or safety.
+
+          </p>
+
+        </div>
+
+        {/* Feature Cards */}
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 mt-12 lg:mt-16">
 
           {features.map((item, index) => {
             const Icon = item.icon;
@@ -67,32 +91,37 @@ export default function WhyCookHire() {
             return (
               <div
                 key={index}
-                className="bg-white border border-[#E8E1D8] rounded-[26px] p-8 hover:border-[#184D47] transition"
+                className="
+                  bg-white
+                  rounded-[28px]
+                  p-6
+                  lg:p-8
+                  shadow-md
+                  hover:-translate-y-2
+                  hover:shadow-xl
+                  transition-all
+                  duration-300
+                "
               >
-                {/* Icon */}
 
-                <div className="w-14 h-14 rounded-xl bg-[#EEF2EE] flex items-center justify-center">
+                <div className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-[#EDF5F2] flex items-center justify-center">
 
                   <Icon
-                    size={24}
-                    className="text-[#184D47]"
+                    size={28}
+                    className="text-[#0d5b4e]"
                   />
 
                 </div>
 
-                {/* Title */}
-
-                <h3 className="text-[30px] font-bold mt-8">
+                <h3 className="mt-6 text-xl lg:text-2xl font-bold text-[#111827]">
 
                   {item.title}
 
                 </h3>
 
-                {/* Description */}
+                <p className="mt-4 text-gray-600 leading-8 text-[15px] lg:text-[17px]">
 
-                <p className="text-gray-600 leading-8 mt-5">
-
-                  {item.desc}
+                  {item.description}
 
                 </p>
 

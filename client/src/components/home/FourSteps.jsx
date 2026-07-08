@@ -1,98 +1,131 @@
 import {
-    ShieldCheck,
-    CalendarDays,
-    Handshake
+  ClipboardList,
+  Users,
+  CreditCard,
+  Home,
 } from "lucide-react";
 
-const cards = [
-    {
-        icon: ShieldCheck,
-        title: "Verified Cooks",
-        desc: "Every cook is background-checked and skill verified before joining our platform."
-    },
-    {
-        icon: CalendarDays,
-        title: "Flexible Booking",
-        desc: "Daily, part-time, full-time, or event basis you choose what works for your schedule."
-    },
-    {
-        icon: Handshake,
-        title: "Easy Hiring",
-        desc: "Tell us your requirement and we match you with the right cook fast and simple."
-    }
+const steps = [
+  {
+    icon: ClipboardList,
+    title: "Tell us your Need",
+    desc: "Share your cuisine preference, schedule, number of people and budget through our quick form.",
+  },
+  {
+    icon: Users,
+    title: "Browse Matched Cooks",
+    desc: "We show verified cooks near your location with ratings, specialties and live availability.",
+  },
+  {
+    icon: CreditCard,
+    title: "Confirm & Pay Safely",
+    desc: "Secure UPI or card payment. Your payment is released only after your cook arrives.",
+  },
+  {
+    icon: Home,
+    title: "Enjoy Home Cooking",
+    desc: "Your cook arrives on time, prepares fresh meals and cleans your kitchen before leaving.",
+  },
 ];
 
 export default function FourSteps() {
+  return (
+    <section className="bg-[#1E665A] py-16 md:py-24 lg:py-28">
 
-    return (
+      <div className="max-w-[1600px] mx-auto px-5 sm:px-8">
 
-        <section className="bg-[#FBF8F2] py-24">
+        {/* Heading */}
 
-            <div className="max-w-7xl mx-auto px-6">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-end mb-14 lg:mb-20">
 
-                <p className="uppercase tracking-wider text-[#F58220] font-semibold text-sm">
-                    Simple Process
-                </p>
+          <div className="text-center lg:text-left">
 
-                <h2
-                    className="text-[58px] leading-[68px] text-[#184D47] mt-2"
-                    style={{ fontFamily: "DM Serif Display" }}
-                >
-                    Hire a Cook in 4 Easy Steps
-                </h2>
+            <p className="uppercase tracking-[3px] text-[#F7941D] font-semibold text-xs sm:text-sm">
 
-                <p className="text-gray-600 mt-5 max-w-xl text-lg">
-                    No hassle, no long commitments.
-                    Book a skilled cook for a day,
-                    a week, or an ongoing arrangement.
-                </p>
+              SIMPLE PROCESS
 
-                <div className="grid lg:grid-cols-3 gap-8 mt-16">
+            </p>
 
-                    {cards.map((card, i) => {
+            <h2
+              className="mt-4 text-4xl sm:text-5xl lg:text-[64px] lg:leading-[74px] leading-tight text-white"
+              style={{ fontFamily: "DM Serif Display" }}
+            >
+              Hire a Cook in
+              <br />
+              4 Easy Steps
+            </h2>
 
-                        const Icon = card.icon;
+          </div>
 
-                        return (
+          <p className="text-[#D8E5E0] text-base sm:text-lg lg:text-2xl leading-8 lg:leading-10 max-w-xl lg:ml-auto text-center lg:text-left">
 
-                            <div
-                                key={i}
-                                className="bg-white rounded-[28px] border border-[#ECE6DD] p-10 hover:shadow-xl transition-all"
-                            >
+            No long-term contracts. No upfront deposits.
+            Book a skilled cook for a day, a week or permanently.
 
-                                <div className="w-14 h-14 rounded-xl bg-[#EEF2EE] flex items-center justify-center">
+          </p>
 
-                                    <Icon
-                                        className="text-[#184D47]"
-                                        size={24}
-                                    />
+        </div>
 
-                                </div>
+        {/* Cards */}
 
-                                <h3 className="mt-8 text-3xl font-semibold">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 lg:gap-8">
 
-                                    {card.title}
+          {steps.map((step, index) => {
+            const Icon = step.icon;
 
-                                </h3>
+            return (
+              <div
+                key={index}
+                className="
+                  bg-white/12
+                  backdrop-blur-md
+                  border
+                  border-white/15
+                  rounded-[24px]
+                  lg:rounded-[28px]
+                  p-6
+                  lg:p-8
+                  hover:bg-white/20
+                  transition-all
+                  duration-300
+                "
+              >
 
-                                <p className="text-gray-600 mt-5 leading-8">
+                {/* Icon */}
 
-                                    {card.desc}
+                <div className="w-14 h-14 lg:w-16 lg:h-16 rounded-2xl bg-white flex items-center justify-center">
 
-                                </p>
-
-                            </div>
-
-                        );
-
-                    })}
+                  <Icon
+                    size={24}
+                    className="text-[#1E665A]"
+                  />
 
                 </div>
 
-            </div>
+                {/* Title */}
 
-        </section>
+                <h3 className="mt-6 text-2xl lg:text-4xl font-bold text-white leading-tight">
 
-    );
+                  {step.title}
 
+                </h3>
+
+                {/* Description */}
+
+                <p className="mt-5 text-[#D8E5E0] text-base lg:text-lg leading-8">
+
+                  {step.desc}
+
+                </p>
+
+              </div>
+            );
+          })}
+
+        </div>
+
+      </div>
+
+    </section>
+  );
 }

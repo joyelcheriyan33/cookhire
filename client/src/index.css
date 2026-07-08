@@ -14,3 +14,42 @@ body{
 *{
   box-sizing:border-box;
 }
+
+
+@layer components {
+  .container-custom {
+    @apply max-w-7xl mx-auto px-5 md:px-8 lg:px-10;
+  }
+
+  .section {
+    @apply py-24;
+  }
+
+  .btn-primary {
+    @apply bg-[#F58220] hover:bg-orange-600 text-white rounded-full px-8 py-4 font-semibold shadow-lg transition-all duration-300;
+  }
+
+  .btn-secondary {
+    @apply border-2 border-[#184D47] text-[#184D47] hover:bg-[#184D47] hover:text-white rounded-full px-8 py-4 font-semibold transition-all duration-300;
+  }
+
+  .card {
+    @apply bg-white rounded-3xl shadow-lg hover:shadow-2xl hover:-translate-y-2 transition-all duration-300;
+  }
+
+  .heading {
+    @apply text-4xl md:text-5xl lg:text-6xl text-[#184D47];
+  }
+
+  .subheading {
+    @apply uppercase tracking-[4px] text-[#F58220] font-semibold text-sm;
+  }
+
+  .paragraph {
+    @apply text-gray-600 text-lg leading-8;
+  }
+
+  .input-field {
+    @apply border rounded-2xl p-4 outline-none focus:ring-2 focus:ring-[#F58220];
+  }
+}
